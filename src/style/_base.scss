@@ -1,0 +1,51 @@
+@use './variables' as *;
+@use '/src/style/mixins' as *;
+
+@font-face {
+  font-family: 'TT Lakes';
+  src: url('/src/assets/fonts/TTLakes-Regular.ttf');
+  font-style: normal;
+  font-weight: $text-weight;
+}
+
+@font-face {
+  font-family: 'TT Lakes';
+  src: url('/src/assets/fonts/TTLakes-Bold.ttf');
+  font-weight: $title-weight;
+}
+
+@font-face {
+  font-family: 'TT Lakes';
+  src: url('/src/assets/fonts/TTLakes-Medium.ttf');
+  font-weight: $text-btn-weight;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: 'TT Lakes';
+}
+
+.container {
+  margin: 0 auto;
+  max-width: $breakpoint-desktop;
+  width: 100%;
+  padding-inline: 16px;
+
+  @include desktop {
+    padding-inline: 32px;
+  }
+}
+
+main {
+  background-color: $bg-main;
+}
+
+body {
+  @include desktop {
+    padding-left: $menu-width;
+  }
+}

@@ -1,0 +1,159 @@
+@use '/src/style/variables' as *;
+@use '/src/style/mixins' as *;
+
+.hero {
+  padding: 24px 0 54px 0;
+
+  &__title {
+    font-size: $title-size;
+    font-weight: $title-weight;
+    line-height: $title-line-height;
+    margin-bottom: 0;
+    text-transform: none;
+    color: $text-color;
+    position: relative;
+
+    &::before {
+      position: absolute;
+      bottom: 0;
+      left: -16px;
+      content: '';
+      width: 4px;
+      height: 40px;
+      border-top-right-radius: 20px;
+      border-bottom-right-radius: 20px;
+      background-color: $accent-color;
+    }
+  }
+
+  &__service {
+    display: none;
+  }
+
+  &__about {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @include tablet {
+      width: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 48px;
+      align-items: flex-start;
+    }
+  }
+
+  &__img {
+    display: block;
+    width: calc(100% + 32px);
+    height: 176px;
+    margin: 0 -16px;
+    object-fit: cover;
+
+    @include tablet {
+      margin: 0;
+      border-radius: 6px;
+      width: 360px;
+      height: 208px;
+    }
+
+    @include desktop {
+      width: 532px;
+      height: 307px;
+    }
+  }
+
+  @include desktop {
+    padding-top: 42px;
+
+    &__title::before {
+      left: -31px;
+    }
+
+    &__service {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+
+      & .service__item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+    }
+
+    &__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+  }
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about__more-btn {
+  font-size: $text-size;
+  font-weight: $text-btn-weight;
+  line-height: $text-btn-line-height;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $primary-color;
+  }
+
+  &[aria-expanded='true'] img {
+    transform: rotate(180deg);
+  }
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: $text-color;
+  font-size: $text-size;
+  font-weight: $text-weight;
+  line-height: $text-line-height;
+
+  & .text__about {
+    display: none;
+  }
+
+  & .text__about--active {
+    display: none;
+  }
+
+  &--expanded .text__about {
+    display: block;
+  }
+
+  &--expanded .text__about--active {
+    display: inline;
+  }
+
+  @include tablet {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+
+    & .text__about {
+      display: block;
+    }
+  }
+}

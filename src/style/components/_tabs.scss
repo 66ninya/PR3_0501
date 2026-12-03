@@ -1,0 +1,40 @@
+@use '/src/style/variables' as *;
+@use '/src/style/mixins' as *;
+
+.tabs {
+  display: flex;
+  overflow: auto;
+  gap: 4px;
+  scrollbar-width: none;
+  padding: 24px 0;
+
+  &__item {
+    flex-shrink: 0;
+    font-size: $tabs-size;
+    font-weight: $tabs-weight;
+    line-height: $tabs-line-height;
+    background: none;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    padding: 6px 18px;
+    color: $text-muted;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+
+    &:hover {
+      border-color: $accent-color;
+      color: $text-color;
+    }
+
+    &--active {
+      border-color: $accent-color;
+      background-color: $bg-white;
+      color: $text-color;
+    }
+  }
+
+  @include desktop {
+    overflow: visible;
+    flex-wrap: wrap;
+  }
+}
